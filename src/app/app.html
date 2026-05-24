@@ -1,108 +1,619 @@
-<ag-grid-angular
-        style="width: 100%; height: 400px;" class="ag-theme-alpine"
-        [rowData]="demo_users"
-        [gridOptions]="gridOptions_details"
-        [columnDefs]="user_details"
-        [rowSelection]='rowSelection'
-        [defaultColDef]="defaultColDef"
-        [pagination]="true"
-        (gridReady)="onGridReady_subject_selected($event)"
-        (selectionChanged)="onSelectionChanged_subject($event)"
->
-</ag-grid-angular>
 
-<br>
-
-
-<div class="container">
     
-    <mat-card class="main-card">
+    <!-- Tabs -->
+    <mat-tab-group>
         
-        <mat-card-title>User Management</mat-card-title>
-        
-        <mat-card-content>
+        <!-- OVERVIEW TAB -->
+        <mat-tab label="Overview">
             
-            <ng-container>
+            <div class="overview-grid">
                 
-                <form class="form-container" [formGroup]="Demoform">
-                    
-                    <mat-form-field appearance="outline">
-                        <mat-label>Name</mat-label>
-                        <input matInput formControlName="name" placeholder="Enter Name">
-                    </mat-form-field>
-                    
-                    <mat-form-field appearance="outline">
-                        <mat-label>Email</mat-label>
-                        <input
-                                type="email"
-                                matInput
-                                formControlName="email"
-                                placeholder="Enter Email">
-                        
-                        <mat-error *ngIf="Demoform.controls['email'].hasError('email')">
-                            Enter valid email
-                        </mat-error>
-                        
-                        <mat-error *ngIf="Demoform.controls['email'].hasError('required')">
-                            Email is required
-                        </mat-error>
-                    
-                    </mat-form-field>
-                    
-                    <mat-form-field appearance="outline">
-                        <mat-label>Mobile Number</mat-label>
-                        
-                        <input
-                                matInput
-                                formControlName="mobile"
-                                placeholder="9876543210">
-                        
-                        <mat-error *ngIf="Demoform.get('mobile')?.hasError('pattern')">
-                            Enter valid mobile number
-                        </mat-error>
-                    
-                    </mat-form-field>
-                    
-                    <mat-form-field appearance="outline">
-                        <mat-label>Address</mat-label>
-                        <input
-                                matInput
-                                formControlName="address"
-                                placeholder="Enter Address">
-                    </mat-form-field>
+                <!-- LEFT COLUMN -->
                 
-                </form>
+                <mat-card class="profile-card">
+                    
+                    <div class="profile-top">
+                        
+                        <img
+                                [src]="'assets/profileimg.png'"
+                                class="profile-img">
+                        
+                        <div class="profile-info">
+                            
+                            <h3>Auto advance</h3>
+                            
+                            <p>I prefer not to say</p>
+                            
+                            <div class="actions">
+                                
+                                <button mat-mini-fab>
+                                    <mat-icon>
+                                        alternate_email
+                                    </mat-icon>
+                                </button>
+                                
+                                <button mat-mini-fab>
+                                    <mat-icon>
+                                        call
+                                    </mat-icon>
+                                </button>
+                                
+                                <button mat-mini-fab>
+                                    <mat-icon>
+                                        edit
+                                    </mat-icon>
+                                </button>
+                            
+                            </div>
+                        
+                        </div>
+                    
+                    </div>
+                    
+                    <mat-divider></mat-divider>
+                    
+                    
+                    <div class="plan-item">
+                        
+                        <mat-icon>card_membership</mat-icon>
+                        
+                        <div>
+                            
+                            <h4>New Month Plan</h4>
+                            
+                            <p>21 Apr 2026 - 20 Jul 2026</p>
+                        
+                        </div>
+                    
+                    </div>
+                    
+                    
+                    <div class="plan-item">
+                        
+                        <mat-icon>calendar_today</mat-icon>
+                        
+                        <div>
+                            
+                            <h4>0 P | 0 A</h4>
+                            
+                            <p>New Month Plan</p>
+                        
+                        </div>
+                    
+                    </div>
+                    
+                    
+                    
+                    <div class="payment-box">
+                        
+                        <span>CLTV</span>
+                        
+                        <h2>₹6872</h2>
+                    
+                    </div>
+                    
+                    
+                    <div class="plan-item">
+                        
+                        <mat-icon>analytics</mat-icon>
+                        
+                        <div>
+                            
+                            <h4>Performance not assessed</h4>
+                        
+                        </div>
+                    
+                    </div>
                 
-                <br>
+                </mat-card>
                 
-                <section>
-                    <div class="button-container">
+                
+                
+                <!-- MIDDLE COLUMN -->
+                
+                <div class="middle-section">
+                    
+                    <mat-card class="tags-card">
                         
-                        <button mat-raised-button  color="primary"  (click)="Create_user()">
-                            Create
-                        </button>
+                        <h3>Tags</h3>
                         
-                        <button  mat-raised-button color="accent" (click)="Update_user()">
-                            Update
-                        </button>
+                        <mat-chip-set>
+                            
+                            <mat-chip selected>
+                                test339
+                            </mat-chip>
+                            
+                            <mat-chip selected>
+                                lkjhgfd
+                            </mat-chip>
                         
-                        <button mat-raised-button color="warn"  (click)="Delete_user()">
-                            Delete
+                        </mat-chip-set>
+                    
+                    </mat-card>
+                    
+                    <div class="comments-card">
+                        
+                        <!-- Header -->
+                        <div class="comments-header">
+                            <div>
+                                <h2>Comments only</h2>
+                                <p>For internal use</p>
+                            </div>
+                            
+                            <a href="#">View all calls and comments</a>
+                        </div>
+                        
+                        <!-- Comment List -->
+                        <div class="comments-body">
+                            
+                            <div class="comment-item">
+                                <img
+                                        src="assets/profileimg.png"
+                                        alt="user"
+                                        class="user-img"
+                                />
+                                
+                                <div class="comment-content">
+                                    <p class="comment-text">
+                                        Had cleared all outstanding amount
+                                    </p>
+                                    
+                                    <span class="comment-time">
+          21 May 2026 12:29 PM
+        </span>
+                                </div>
+                                
+                                <button mat-icon-button class="delete-btn">
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                            </div>
+                        
+                        </div>
+                        
+                        <!-- Input -->
+                        <div class="comment-input-section">
+                            
+                            <img
+                                    src="assets/user.png"
+                                    alt="user"
+                                    class="bottom-user-img"
+                            />
+                            
+                            <div class="input-wrapper">
+                                
+                                <input
+                                        type="text"
+                                        placeholder="Comment here"
+                                />
+                                
+                                <button mat-icon-button color="primary">
+                                    <mat-icon>send</mat-icon>
+                                </button>
+                            
+                            </div>
+                        
+                        </div>
+                    
+                    </div>
+                    
+                
+                </div>
+                
+                
+                
+                
+                <div class="right-section">
+                    
+                    <!-- CONNECT CARD -->
+                    <div class="connect-card">
+                        
+                        <div class="connect-header">
+                            <div class="telegram-icon">
+                                <mat-icon>send</mat-icon>
+                            </div>
+                            
+                            <h3>spyn CONNECT</h3>
+                        </div>
+                        
+                        <p class="connect-description">
+                            They can view their details on CONNECT using following account
+                        </p>
+                        
+                        <div class="profile-row">
+                            
+                            <div class="profile-left">
+                                <div class="profile-avatar">
+                                    <mat-icon>person</mat-icon>
+                                </div>
+                                
+                                <div>
+                                    <h4>zasseifipocroi</h4>
+                                    <p>zasseifipocroi-2864@yopmail.com</p>
+                                    <span>self</span>
+                                </div>
+                            </div>
+                            
+                            <button mat-icon-button>
+                                <mat-icon>more_vert</mat-icon>
+                            </button>
+                        
+                        </div>
+                    
+                    </div>
+                    
+                    
+                    <!-- HISTORY CARD -->
+                    <div class="history-card">
+                        
+                        <!-- Header -->
+                        <div class="history-header">
+                            <h2>History</h2>
+                            
+                            <a href="#">View all</a>
+                        </div>
+                        
+                        <!-- History List -->
+                        <div class="history-body">
+                            
+                            <!-- ITEM -->
+                            <div class="history-item">
+                                
+                                <div class="history-date">
+                                    <h4>06 May 2025</h4>
+                                    <p>12:00 AM</p>
+                                </div>
+                                
+                                <div class="history-line"></div>
+                                
+                                <div class="history-avatar">
+                                    <mat-icon>person</mat-icon>
+                                </div>
+                                
+                                <div class="history-content">
+                                    <h3>
+                                        AutoRenewal of Auto advance subscription of Daily plan for
+                                        06 May 25 - 06 May 25
+                                    </h3>
+                                    
+                                    <span>Guuttuquizexau-8587</span>
+                                </div>
+                            
+                            </div>
+                            
+                            
+                            <!-- ITEM -->
+                            <div class="history-item">
+                                
+                                <div class="history-date">
+                                    <h4>05 May 2025</h4>
+                                    <p>12:00 AM</p>
+                                </div>
+                                
+                                <div class="history-line"></div>
+                                
+                                <div class="history-avatar">
+                                    <mat-icon>person</mat-icon>
+                                </div>
+                                
+                                <div class="history-content">
+                                    <h3>
+                                        AutoRenewal of Auto advance subscription of Daily plan for
+                                        05 May 25 - 05 May 25
+                                    </h3>
+                                    
+                                    <span>Satishgaulkar2</span>
+                                </div>
+                            
+                            </div>
+                            
+                            
+                            <!-- ITEM -->
+                            <div class="history-item">
+                                
+                                <div class="history-date">
+                                    <h4>04 May 2025</h4>
+                                    <p>12:00 AM</p>
+                                </div>
+                                
+                                <div class="history-line"></div>
+                                
+                                <div class="history-avatar">
+                                    <mat-icon>person</mat-icon>
+                                </div>
+                                
+                                <div class="history-content">
+                                    <h3>
+                                        AutoRenewal of Auto advance subscription of Daily plan for
+                                        04 May 25 - 04 May 25
+                                    </h3>
+                                    
+                                    <span>Satishgaulkar2</span>
+                                </div>
+                            
+                            </div>
+                        
+                        </div>
+                    
+                    </div>
+                    
+                    <mat-card class="certificate-card">
+                        
+                        <!-- Header -->
+                        <div class="card-header">
+                            <h2>Certificates</h2>
+                        </div>
+                        
+                        <mat-divider></mat-divider>
+                        
+                        <!-- Content -->
+                        <div class="certificate-content">
+                            
+                            <!-- Your certificate icon -->
+                            <img
+                                    src="assets/cert.png"
+                                    alt="certificate"
+                                    class="certificate-icon"
+                            />
+                            
+                            <p class="empty-text">
+                                No certificate issues
+                            </p>
+                            
+                            <button
+                                    mat-raised-button
+                                    color="primary"
+                                    class="issue-btn"
+                            >
+                                ISSUE CERTIFICATE
+                            </button>
+                        
+                        </div>
+                    
+                    </mat-card>
+                    
+
+                
+                </div>
+                
+                
+ 
+            
+            </div>
+        
+        </mat-tab>
+        
+        <mat-tab label="Info">
+            
+            <div class="info-wrapper">
+                
+                <mat-card class="info-card">
+                    
+                    <!-- HEADER -->
+                    <div class="info-header">
+                        
+                        <div>
+                            <p class="section-label">Personal details</p>
+                        </div>
+                        
+                        <button mat-icon-button color="primary">
+                            <mat-icon>edit</mat-icon>
                         </button>
                     
                     </div>
-<!--                    <div class="button-gap">-->
-<!--                        -->
-<!--                        <button  matButton="filled" (click)="Create_user()">Create</button>-->
-<!--                        <button  matButton="filled" (click)="Update_user()">Update</button>-->
-<!--                        <button  matButton="filled" (click)="Delete_user()">Delete</button>-->
-<!--                    </div>-->
-                </section>
-            </ng-container>
-        </mat-card-content>
-    </mat-card>
-</div>
+                    
+                    <!-- PROFILE -->
+                    <div class="info-item profile-item">
+                        
+                        <img src="assets/profileimg.png" class="small-profile">
+                        
+                        <div>
+                            <h3>Auto advance</h3>
+                        </div>
+                    
+                    </div>
+                    
+                    <!-- DETAILS -->
+                    
+                    <div class="info-item">
+                        <mat-icon>cake</mat-icon>
+                        <span>Birthday</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <mat-icon>water_drop</mat-icon>
+                        <span>Blood group</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <mat-icon>badge</mat-icon>
+                        <span>Roll no</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <mat-icon>location_on</mat-icon>
+                        <span>Address</span>
+                    </div>
+                    
+                    <div class="info-item contact-item">
+                        
+                        <div class="left-content">
+                            <mat-icon>mail</mat-icon>
+                            <span>autoadvance@yopmail.com</span>
+                        </div>
+                        
+                        <div class="action-icons">
+                            <mat-icon>alternate_email</mat-icon>
+                        </div>
+                    
+                    </div>
+                    
+                    <div class="info-item contact-item">
+                        
+                        <div class="left-content">
+                            <mat-icon>call</mat-icon>
+                            <span>+91 9702244567</span>
+                        </div>
+                        
+                        <div class="action-icons">
+                            <mat-icon>call</mat-icon>
+                        </div>
+                    
+                    </div>
+                    
+                    <div class="info-item">
+                        <mat-icon>apartment</mat-icon>
+                        <span>School name</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <mat-icon>school</mat-icon>
+                        <span>School grade</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <mat-icon>credit_card</mat-icon>
+                        <span>User ID</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <mat-icon>calendar_month</mat-icon>
+                        <span>Academy joined on</span>
+                    </div>
+                    
+                    <!-- DIVIDER -->
+                    <div class="divider"></div>
+                    
+                    <!-- TAX SECTION -->
+                    
+                    <div class="section-block">
+                        
+                        <p class="section-label">
+                            Tax invoicing details (optional for tax invoice)
+                        </p>
+                        
+                        <div class="info-item">
+                            <mat-icon>business</mat-icon>
+                            <span>Party name</span>
+                        </div>
+                        
+                        <div class="info-item">
+                            <mat-icon>pin_drop</mat-icon>
+                            <span>Party address</span>
+                        </div>
+                        
+                        <div class="info-item">
+                            <mat-icon>receipt_long</mat-icon>
+                            <span>Party GSTIN</span>
+                        </div>
+                        
+                        <div class="info-item">
+                            <mat-icon>description</mat-icon>
+                            <span>Client note</span>
+                        </div>
+                    
+                    </div>
+                    
+                    <!-- DIVIDER -->
+                    <div class="divider"></div>
+                    
+                    <!-- LEVEL -->
+                    
+                    <div class="section-block">
+                        
+                        <p class="section-label">Level</p>
+                        
+                        <button mat-button color="primary" class="add-btn">
+                            <mat-icon>add_circle</mat-icon>
+                            Assign level
+                        </button>
+                    
+                    </div>
+                    
+                    <!-- DIVIDER -->
+                    <div class="divider"></div>
+                    
+                    <!-- GUARDIAN -->
+                    
+                    <div class="section-block">
+                        
+                        <p class="section-label">Guardian details</p>
+                        
+                        <button mat-button color="primary" class="add-btn">
+                            <mat-icon>add_circle</mat-icon>
+                            Add Guardian
+                        </button>
+                    
+                    </div>
+                    
+                    <!-- DIVIDER -->
+                    <div class="divider"></div>
+                    
+                    <!-- CUSTOM FIELD -->
+                    
+                    <div class="empty-custom">
+                        
+                        <p class="section-label">Custom field</p>
+                        
+                        <div class="empty-box">
+                            
+                            <h3>No custom field added</h3>
+                            
+                            <p>You can add it from settings.</p>
+                            
+                            <button mat-raised-button color="primary">
+                                ADD CUSTOM FIELD
+                            </button>
+                        
+                        </div>
+                    
+                    </div>
+                
+                </mat-card>
+            
+            </div>
+        
+        </mat-tab>
+        
+        <!-- ITEM TAB -->
+<!--        <mat-tab label="Item">-->
+<!--            -->
+<!--            <div class="empty-state">-->
+<!--                -->
+<!--                <div class="empty-icon">-->
+<!--                    <mat-icon>receipt_long</mat-icon>-->
+<!--                </div>-->
+<!--                -->
+<!--                <h2>No invoice added yet</h2>-->
+<!--                -->
+<!--                <button mat-raised-button color="primary">-->
+<!--                    ADD INVOICE-->
+<!--                </button>-->
+<!--            -->
+<!--            </div>-->
+<!--        -->
+<!--        </mat-tab>-->
+        
+        <mat-tab label="Item">
+            
+            <div class="empty-state">
+                
+                <div class="empty-icon">
+                    <mat-icon>receipt_long</mat-icon>
+                </div>
+                
+                <h2>No invoice added yet</h2>
+                
+                <button mat-raised-button color="primary">
+                    ADD INVOICE
+                </button>
+            
+            </div>
+        
+        </mat-tab>
+    
+    </mat-tab-group>
 
+<!--</div>-->
 
 
 

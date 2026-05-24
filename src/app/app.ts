@@ -9,18 +9,22 @@ import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInput} from "@angular/material/input";
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
-import {MatButton} from "@angular/material/button";
+import {MatButton, MatFabButton, MatIconButton, MatMiniFabButton} from "@angular/material/button";
 import { MatDialogModule,MatDialog } from '@angular/material/dialog';
 import {AddComponent, MyErrorStateMatcher} from "./Add/add.component";
 import {MatCard, MatCardContent, MatCardTitle} from "@angular/material/card";
 import {NgIf} from "@angular/common";
+import {MatTab, MatTabGroup} from "@angular/material/tabs";
+import {MatIcon} from "@angular/material/icon";
+import {MatDivider} from "@angular/material/divider";
+import {MatChip, MatChipSet} from "@angular/material/chips";
 
 ModuleRegistry.registerModules([ClientSideRowModelModule, RowSelectionModule]);
 
 @Component({
   selector: 'app-root',
     imports: [AgGridAngular, MatFormFieldModule, MatInputModule, MatInput, MatDialogModule,
-        ReactiveFormsModule, MatButton, MatCard, MatCardTitle, MatCardContent, NgIf],
+        ReactiveFormsModule, MatButton, MatCard, MatCardTitle, MatCardContent, NgIf, MatTab, MatIcon, MatDivider, MatChipSet, MatChip, MatTabGroup, MatMiniFabButton, MatIconButton, MatFabButton],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
@@ -39,6 +43,7 @@ export class App implements OnInit {
     selected_users= {} as Ires_demousers
 
     matcher = new MyErrorStateMatcher();
+
 
 
   constructor(private appservice:AppService,private fb: FormBuilder,private dialog: MatDialog) {
